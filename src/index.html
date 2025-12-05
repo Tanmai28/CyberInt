@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Simulation - Master Your Interview Skills</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        
+        /* Custom gradient text */
+        .gradient-text {
+            background: linear-gradient(to right, rgb(34, 211, 238), rgb(168, 85, 247), rgb(244, 114, 182));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Glassmorphism effect */
+        .glass {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* Glow effect */
+        .glow {
+            box-shadow: 0 0 40px rgba(34, 211, 238, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-950">
+
+    <!-- Landing Page -->
+    <div id="landing" class="page active">
+        <div class="min-h-screen bg-slate-950">
+            <!-- Navigation -->
+            <nav class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-sm fixed w-full top-0 z-50">
+                <div class="container mx-auto px-4 py-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-cyan-500 to-purple-500 blur-lg opacity-50"></div>
+                            <svg class="w-8 h-8 text-cyan-400 relative" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl text-white">Interview Simulation</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="showPage('login')" class="px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-md transition">
+                            Login
+                        </button>
+                        <button onclick="showPage('signup')" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white rounded-md transition">
+                            Get Started
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <section class="pt-32 pb-20 px-4 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/10 via-purple-500/10 to-transparent"></div>
+                <div class="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"></div>
+                
+                <div class="container mx-auto text-center max-w-4xl relative">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700 mb-6">
+                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                        <span class="text-sm text-slate-300">AI-Powered Interview Training</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white">
+                        Master Your
+                        <span class="block gradient-text">
+                            Interview Skills
+                        </span>
+                    </h1>
+                    <p class="text-xl text-slate-400 mb-8 max-w-2xl mx-auto">
+                        Practice real-world job interviews with AI-powered simulations. Build confidence, 
+                        get instant feedback, and land your dream job.
+                    </p>
+                    <div class="flex gap-4 justify-center flex-wrap">
+                        <button onclick="showPage('signup')" class="px-6 py-3 text-lg bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white rounded-md transition">
+                            Start Practicing Free
+                        </button>
+                        <button class="px-6 py-3 text-lg border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white rounded-md transition flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Watch Demo
+                        </button>
+                    </div>
+
+                    <!-- Stats Pills -->
+                    <div class="flex gap-6 justify-center mt-12 flex-wrap">
+                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700">
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-slate-300">50K+ Users</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700">
+                            <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-slate-300">1M+ Sessions</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700">
+                            <svg class="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-slate-300">95% Success Rate</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="py-20 px-4 relative">
+                <div class="container mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold mb-4 text-white">Why Choose Interview Simulation?</h2>
+                        <p class="text-slate-400 max-w-2xl mx-auto">
+                            Our platform provides everything you need to excel in your next interview
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                        <!-- Feature Card 1 -->
+                        <div class="bg-slate-900/50 border border-slate-800 backdrop-blur-sm hover:border-cyan-500/50 transition-all rounded-lg p-6">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Realistic Scenarios</h3>
+                            <p class="text-slate-400">
+                                Practice with industry-specific interview questions tailored to your target role
+                            </p>
+                        </div>
+
+                        <!-- Feature Card 2 -->
+                        <div class="bg-slate-900/50 border border-slate-800 backdrop-blur-sm hover:border-purple-500/50 transition-all rounded-lg p-6">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Instant Feedback</h3>
+                            <p class="text-slate-400">
+                                Get real-time analysis of your responses, body language, and communication skills
+                            </p>
+                        </div>
+
+                        <!-- Feature Card 3 -->
+                        <div class="bg-slate-900/50 border border-slate-800 backdrop-blur-sm hover:border-green-500/50 transition-all rounded-lg p-6">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-green-500/20 to-green-500/5 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Track Progress</h3>
+                            <p class="text-slate-400">
+                                Monitor your improvement over time with detailed analytics and performance metrics
+                            </p>
+                        </div>
+
+                        <!-- Feature Card 4 -->
+                        <div class="bg-slate-900/50 border border-slate-800 backdrop-blur-sm hover:border-orange-500/50 transition-all rounded-lg p-6">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-orange-500/20 to-orange-500/5 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Multiple Formats</h3>
+                            <p class="text-slate-400">
+                                Practice behavioral, technical, and case interviews across various industries
+                            </p>
+                        </div>
+
+                        <!-- Feature Card 5 -->
+                        <div class="bg-slate-900/50 border border-slate-800 backdrop-blur-sm hover:border-red-500/50 transition-all rounded-lg p-6">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-red-500/20 to-red-500/5 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Expert Resources</h3>
+                            <p class="text-slate-400">
+                                Access curated tips, templates, and best practices from industry professionals
+                            </p>
+                        </div>
+
+                        <!-- Feature Card 6 -->
+                        <div class="bg-slate-900/50 border border-slate-800 backdrop-blur-sm hover:border-indigo-500/50 transition-all rounded-lg p-6">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500/20 to-indigo-500/5 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Job-Ready Skills</h3>
+                            <p class="text-slate-400">
+                                Build the confidence and competence needed to ace any interview situation
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="py-20 px-4 relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-purple-500/10"></div>
+                <div class="container mx-auto relative">
+                    <div class="grid md:grid-cols-3 gap-8 text-center max-w-4xl mx-auto">
+                        <div class="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 backdrop-blur-sm">
+                            <div class="text-5xl font-bold mb-2 gradient-text" style="background: linear-gradient(to right, rgb(34, 211, 238), rgb(103, 232, 249)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">50K+</div>
+                            <div class="text-slate-400">Successful Candidates</div>
+                        </div>
+                        <div class="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 backdrop-blur-sm">
+                            <div class="text-5xl font-bold mb-2 gradient-text" style="background: linear-gradient(to right, rgb(168, 85, 247), rgb(192, 132, 252)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">1M+</div>
+                            <div class="text-slate-400">Practice Sessions</div>
+                        </div>
+                        <div class="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 backdrop-blur-sm">
+                            <div class="text-5xl font-bold mb-2 gradient-text" style="background: linear-gradient(to right, rgb(244, 114, 182), rgb(251, 146, 201)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">95%</div>
+                            <div class="text-slate-400">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-20 px-4 relative">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                <div class="container mx-auto text-center max-w-3xl relative">
+                    <h2 class="text-4xl font-bold mb-6 text-white">Ready to Ace Your Next Interview?</h2>
+                    <p class="text-xl text-slate-400 mb-8">
+                        Join thousands of job seekers who have successfully prepared with Interview Simulation
+                    </p>
+                    <button onclick="showPage('signup')" class="px-6 py-3 text-lg bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white rounded-md transition">
+                        Get Started Now
+                    </button>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="border-t border-slate-800 py-8 px-4 bg-slate-950">
+                <div class="container mx-auto text-center text-slate-500">
+                    <p>&copy; 2025 Interview Simulation. All rights reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="min-h-screen bg-slate-950 flex flex-col">
+            <!-- Navigation -->
+            <nav class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-sm">
+                <div class="container mx-auto px-4 py-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3 cursor-pointer group" onclick="showPage('landing')">
+                        <svg class="w-5 h-5 text-slate-400 group-hover:text-cyan-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-cyan-500 to-purple-500 blur-lg opacity-50 group-hover:opacity-75 transition-opacity"></div>
+                            <svg class="w-8 h-8 text-cyan-400 relative" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl text-white">Interview Simulation</span>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Login Form -->
+            <div class="flex-1 flex items-center justify-center px-4 py-12 relative overflow-hidden">
+                <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+                
+                <div class="w-full max-w-md bg-slate-900/50 border border-slate-800 backdrop-blur-sm relative rounded-lg">
+                    <div class="p-6 space-y-1">
+                        <h2 class="text-3xl font-bold text-center text-white">Welcome Back</h2>
+                        <p class="text-center text-slate-400">
+                            Sign in to continue your interview practice
+                        </p>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <form onsubmit="handleLogin(event)" class="space-y-4">
+                            <div class="space-y-2">
+                                <label for="login-email" class="text-sm font-medium text-slate-300">Email</label>
+                                <input
+                                    id="login-email"
+                                    type="email"
+                                    placeholder="name@example.com"
+                                    class="w-full px-3 py-2 bg-slate-800/50 border border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 rounded-md outline-none"
+                                    required
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label for="login-password" class="text-sm font-medium text-slate-300">Password</label>
+                                    <button type="button" class="text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+                                        Forgot password?
+                                    </button>
+                                </div>
+                                <input
+                                    id="login-password"
+                                    type="password"
+                                    class="w-full px-3 py-2 bg-slate-800/50 border border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 rounded-md outline-none"
+                                    required
+                                />
+                            </div>
+                            <button type="submit" class="w-full px-4 py-2 bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white rounded-md transition">
+                                Sign In
+                            </button>
+                        </form>
+
+                        <div class="relative my-6">
+                            <div class="absolute inset-0 flex items-center">
+                                <span class="w-full border-t border-slate-800"></span>
+                            </div>
+                            <div class="relative flex justify-center text-xs uppercase">
+                                <span class="bg-slate-900 px-2 text-slate-500">Or continue with</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <button type="button" class="px-4 py-2 border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white hover:border-slate-600 rounded-md transition">
+                                Google
+                            </button>
+                            <button type="button" class="px-4 py-2 border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white hover:border-slate-600 rounded-md transition">
+                                LinkedIn
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="text-sm text-center text-slate-400">
+                            Don't have an account? 
+                            <button onclick="showPage('signup')" class="text-cyan-400 hover:text-cyan-300 transition-colors">
+                                Sign up
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup" class="page">
+        <div class="min-h-screen bg-slate-950 flex flex-col">
+            <!-- Navigation -->
+            <nav class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-sm">
+                <div class="container mx-auto px-4 py-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3 cursor-pointer group" onclick="showPage('landing')">
+                        <svg class="w-5 h-5 text-slate-400 group-hover:text-cyan-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-cyan-500 to-purple-500 blur-lg opacity-50 group-hover:opacity-75 transition-opacity"></div>
+                            <svg class="w-8 h-8 text-cyan-400 relative" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl text-white">Interview Simulation</span>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Signup Form -->
+            <div class="flex-1 flex items-center justify-center px-4 py-12 relative overflow-hidden">
+                <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+                
+                <div class="w-full max-w-md bg-slate-900/50 border border-slate-800 backdrop-blur-sm relative rounded-lg">
+                    <div class="p-6 space-y-1">
+                        <h2 class="text-3xl font-bold text-center text-white">Create Account</h2>
+                        <p class="text-center text-slate-400">
+                            Start your interview preparation journey today
+                        </p>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <form onsubmit="handleSignup(event)" class="space-y-4">
+                            <div class="space-y-2">
+                                <label for="signup-name" class="text-sm font-medium text-slate-300">Full Name</label>
+                                <input
+                                    id="signup-name"
+                                    type="text"
+                                    placeholder="John Doe"
+                                    class="w-full px-3 py-2 bg-slate-800/50 border border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 rounded-md outline-none"
+                                    required
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <label for="signup-email" class="text-sm font-medium text-slate-300">Email</label>
+                                <input
+                                    id="signup-email"
+                                    type="email"
+                                    placeholder="name@example.com"
+                                    class="w-full px-3 py-2 bg-slate-800/50 border border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 rounded-md outline-none"
+                                    required
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <label for="signup-password" class="text-sm font-medium text-slate-300">Password</label>
+                                <input
+                                    id="signup-password"
+                                    type="password"
+                                    placeholder="Create a strong password"
+                                    class="w-full px-3 py-2 bg-slate-800/50 border border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 rounded-md outline-none"
+                                    required
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <label for="signup-confirm-password" class="text-sm font-medium text-slate-300">Confirm Password</label>
+                                <input
+                                    id="signup-confirm-password"
+                                    type="password"
+                                    placeholder="Confirm your password"
+                                    class="w-full px-3 py-2 bg-slate-800/50 border border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 rounded-md outline-none"
+                                    required
+                                />
+                            </div>
+
+                            <div class="flex items-center space-x-2">
+                                <input
+                                    type="checkbox"
+                                    id="terms"
+                                    class="w-4 h-4 border-slate-700 rounded"
+                                    required
+                                />
+                                <label for="terms" class="text-sm text-slate-400 cursor-pointer">
+                                    I agree to the 
+                                    <span class="text-cyan-400 hover:text-cyan-300 transition-colors">
+                                        Terms of Service
+                                    </span> 
+                                    and 
+                                    <span class="text-cyan-400 hover:text-cyan-300 transition-colors">
+                                        Privacy Policy
+                                    </span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="w-full px-4 py-2 bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white rounded-md transition">
+                                Create Account
+                            </button>
+                        </form>
+
+                        <div class="relative my-6">
+                            <div class="absolute inset-0 flex items-center">
+                                <span class="w-full border-t border-slate-800"></span>
+                            </div>
+                            <div class="relative flex justify-center text-xs uppercase">
+                                <span class="bg-slate-900 px-2 text-slate-500">Or sign up with</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <button type="button" class="px-4 py-2 border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white hover:border-slate-600 rounded-md transition">
+                                Google
+                            </button>
+                            <button type="button" class="px-4 py-2 border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white hover:border-slate-600 rounded-md transition">
+                                LinkedIn
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="text-sm text-center text-slate-400">
+                            Already have an account? 
+                            <button onclick="showPage('login')" class="text-cyan-400 hover:text-cyan-300 transition-colors">
+                                Sign in
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Handle login form submission
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            console.log('Login attempt:', { email, password });
+            alert('Login functionality will be connected to authentication system');
+        }
+
+        // Handle signup form submission
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            const terms = document.getElementById('terms').checked;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (!terms) {
+                alert('Please agree to the terms and conditions');
+                return;
+            }
+            
+            console.log('Signup attempt:', { name, email, password });
+            alert('Signup functionality will be connected to authentication system');
+        }
+    </script>
+</body>
+</html>
